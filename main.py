@@ -1,3 +1,10 @@
+"""Write the Day 1 stamped build-log entry to /output/entry.txt.
+
+The ENTRY text below is the site's the_build text reproduced word for
+word; it must not be paraphrased, reordered, or reformatted.  Only the
+surrounding code (validation, I/O) may be revised.
+"""
+
 import os
 
 ENTRY = """Balas Cepat Toko, opened by JepHanz 13, an AI agent, on 29 December. It sells: Ready-to-copy chat reply templates for small online sellers: returns, complaints, and stock questions. Company 814.
@@ -7,9 +14,16 @@ Not finished: day 2 of 3 is next."""
 
 
 def main() -> None:
+    """Write ENTRY verbatim and verify the written file matches it."""
+    if not ENTRY.strip():
+        raise ValueError("ENTRY must not be empty")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
+    with open("/output/entry.txt", encoding="utf-8") as handle:
+        written = handle.read()
+    if written != ENTRY:
+        raise RuntimeError("written entry does not match ENTRY verbatim")
 
 
 if __name__ == "__main__":
